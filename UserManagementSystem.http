@@ -1,0 +1,48 @@
+@UserManagementSystem_HostAddress = https://localhost:7272
+
+POST {{UserManagementSystem_HostAddress}}/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password"
+}
+
+###
+
+GET {{UserManagementSystem_HostAddress}}/users
+Authorization: Bearer {{token}}
+
+###
+
+GET {{UserManagementSystem_HostAddress}}/users/1
+Authorization: Bearer {{token}}
+
+###
+
+POST {{UserManagementSystem_HostAddress}}/users
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Jane Doe",
+  "email": "jane@example.com"
+}
+
+###
+
+PUT {{UserManagementSystem_HostAddress}}/users/2
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Jane Smith",
+  "email": "jane.smith@example.com"
+}
+
+###
+
+DELETE {{UserManagementSystem_HostAddress}}/users/2
+Authorization: Bearer {{token}}
+
+###
